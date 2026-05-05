@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TCC - Legal Consulting | Immigration • Real Estate • Property Management • Translation</title>
+  <meta name="description" content="Legal consulting specializing in immigration processes, residential real estate contract review, property management, and English–Traditional Chinese translation. Licensed attorney in Illinois, USA and Taiwan" />
+
+  <style>
+    :root{
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0f3d66;
+      --accent2:#0b2f4c;
+      --border: 1px solid rgba(15, 23, 42, .10);
+      --shadow: 0 14px 34px rgba(2, 6, 23, .10);
+      --radius: 18px;
+      --max: 1120px;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    a{ color: inherit; text-decoration: none; }
+    .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+    /* Top bar */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(246,248,252,.80);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(15,23,42,.08);
+    }
+    .topbar-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+    .brand{
+      font-weight: 900;
+      letter-spacing: .2px;
+      color: #0b1b33;
+    }
+    .nav{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items:center;
+    }
+    .nav a{
+      font-weight: 750;
+      color: var(--accent2);
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(15,23,42,.10);
+      background: rgba(255,255,255,.70);
+    }
+    .nav a:hover{ box-shadow: 0 10px 18px rgba(2,6,23,.06); }
+
+    /* Hero */
+    .hero{
+      padding: 52px 0 22px;
+      background:
+        radial-gradient(900px 420px at 10% 5%, rgba(15,61,102,.22), transparent 60%),
+        radial-gradient(900px 420px at 90% 0%, rgba(2,132,199,.14), transparent 55%),
+        linear-gradient(180deg, #eaf2ff 0%, #f6f8fc 55%);
+      border-bottom: 1px solid rgba(15,23,42,.08);
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 920px){ .hero-grid{ grid-template-columns: 1fr; } }
+
+    h1{
+      margin: 0 0 10px;
+      font-size: clamp(32px, 4.4vw, 54px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color:#0b1b33;
+    }
+    .subtitle{
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 16.5px;
+      max-width: 70ch;
+    }
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15,61,102,.14);
+      background: rgba(15,61,102,.08);
+      color: var(--accent2);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .cta-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+      align-items:center;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .08s ease, box-shadow .15s ease, background .15s ease;
+    }
+    .btn:active{ transform: translateY(1px); }
+    .btn-primary{
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 12px 22px rgba(15,61,102,.22);
+    }
+    .btn-primary:hover{ background: var(--accent2); }
+    .btn-secondary{
+      background: white;
+      color: var(--accent2);
+      border-color: rgba(15,23,42,.14);
+      box-shadow: 0 12px 22px rgba(2,6,23,.06);
+    }
+
+    /* Skyline panel (no people/flags) */
+    .skyline-card{
+      background: rgba(255,255,255,.78);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position: relative;
+      min-height: 290px;
+    }
+    .skyline-collage{
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.88)),
+        url("assets/skyline-collage.png"); /* OPTIONAL: a combined image */
+      background-size: cover;
+      background-position: center;
+      filter: saturate(1.05) contrast(1.02);
+    }
+    /* Fallback layout if you DON'T have skyline-collage.png */
+    .skyline-fallback{
+      position:absolute;
+      inset:0;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .skyline-fallback > div{
+      background-size: cover;
+      background-position: center;
+      filter: saturate(1.05) contrast(1.02);
+    }
+    .skyline-fallback .taipei{
+      background-image:
+        linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.88)),
+        url("assets/taipei.jpg");
+      border-right: 1px solid rgba(15,23,42,.10);
+    }
+    .skyline-fallback .chicago{
+      background-image:
+        linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.88)),
+        url("assets/chicago.jpg");
+    }
+
+    .skyline-overlay{
+      position:absolute;
+      inset:auto 16px 16px 16px;
+      padding: 14px 14px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(15,23,42,.10);
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(8px);
+    }
+    .skyline-overlay h3{
+      margin: 0 0 6px;
+      font-size: 15px;
+      letter-spacing: .2px;
+      color:#0b1b33;
+    }
+    .skyline-overlay p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    /* Sections */
+    section{ padding: 34px 0; }
+    .section-title{
+      margin:0 0 10px;
+      font-size: 26px;
+      letter-spacing: -0.01em;
+      color:#0b1b33;
+      text-align:center;
+    }
+    .section-sub{
+      margin: 0 auto 18px;
+      max-width: 75ch;
+      color: var(--muted);
+      line-height: 1.7;
+      text-align:center;
+    }
+
+    /* Service cards */
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 1100px){ .cards{ grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px){ .cards{ grid-template-columns: 1fr; } }
+
+    .card{
+      background: var(--card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 22px rgba(2,6,23,.06);
+      overflow:hidden;
+    }
+    .card-top{
+      padding: 16px 16px 12px;
+      background:
+        radial-gradient(350px 120px at 20% 20%, rgba(2,132,199,.16), transparent 60%),
+        radial-gradient(300px 120px at 80% 10%, rgba(15,61,102,.16), transparent 55%),
+        linear-gradient(120deg, #eef6ff, #ffffff);
+      border-bottom: 1px solid rgba(15,23,42,.06);
+    }
+    .badge{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: .2px;
+      color:#0b1b33;
+    }
+    .icon{
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display:grid;
+      place-items:center;
+      background: rgba(15,61,102,.10);
+      color: var(--accent2);
+      font-size: 16px;
+    }
+    .card-body{ padding: 14px 16px 16px; }
+    .card-body p{
+      margin:0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14.5px;
+    }
+    .bullets{
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: #0f172a;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+    .bullets li{ margin: 6px 0; }
+
+    /* Credentials band */
+    .band{
+      background:
+        radial-gradient(900px 260px at 20% 20%, rgba(15,61,102,.14), transparent 55%),
+        linear-gradient(180deg, #ffffff, #f1f6ff);
+      border-top: 1px solid rgba(15,23,42,.08);
+      border-bottom: 1px solid rgba(15,23,42,.08);
+    }
+    .band-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items:center;
+    }
+    @media (max-width: 920px){ .band-grid{ grid-template-columns: 1fr; } }
+    .band h2{
+      margin:0 0 8px;
+      font-size: 28px;
+      letter-spacing: -0.01em;
+      color:#0b1b33;
+    }
+    .band p{ margin:0; color: var(--muted); line-height:1.75; }
+    .tags{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .tag{
+      padding: 12px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.90);
+      border: var(--border);
+      box-shadow: 0 10px 18px rgba(2,6,23,.05);
+      font-weight: 800;
+      color:#0b1b33;
+    }
+
+    /* Footer */
+    footer{
+      padding: 34px 0 56px;
+      text-align:center;
+    }
+    .footer-note{
+      margin: 10px auto 0;
+      max-width: 75ch;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+    .mailto{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(15,23,42,.14);
+      background: #fff;
+      font-weight: 900;
+      color: var(--accent2);
+      box-shadow: 0 12px 22px rgba(2,6,23,.06);
+      margin-top: 12px;
+    }
+    .mailto:hover{ box-shadow: 0 16px 28px rgba(2,6,23,.08); }
+    .smallprint{ font-size: 12.5px; color: rgba(71,85,105,.95); margin-top: 14px; }
+  </style>
+</head>
+
+<body>
+  <!-- Sticky header -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="topbar-inner">
+        <div class="brand">TCC - Legal Consulting</div>
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="#services">Services</a>
+          <a href="#credentials">Credentials</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker">Immigration • Real Estate • Property Management • Translation</div>
+          <h1>Clear legal guidance across the United States &amp; Taiwan</h1>
+          <p class="subtitle">
+           I provide practical support for <strong>immigration processes</strong>,
+            <strong>residential real estate contract review</strong>, <strong>property management</strong>,
+            and <strong>English ⇄ Traditional Chinese translation</strong>.
+            I am a <strong>licensed attorney in Illinois, USA and Taiwan</strong>.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#contact">Email for a Consultation</a>
+            <a class="btn btn-secondary" href="#services">View Services</a>
+          </div>
+        </div>
+
+        <!-- Skyline imagery: no people, no flags -->
+        <aside class="skyline-card" aria-label="Taipei and Chicago skyline imagery">
+          <!-- If you provide assets/skyline-collage.png, it will show as a single collage -->
+          <div class="skyline-collage"></div>
+
+          <!-- Fallback: if collage image isn't provided, the two-panel skyline still works -->
+          <div class="skyline-fallback" aria-hidden="true">
+            <div class="taipei" title="Taipei skyline"></div>
+            <div class="chicago" title="Chicago skyline"></div>
+          </div>
+
+          <!-- <div class="skyline-overlay">
+		  <h3>Your Trusted Legal Advisor</h3>
+           <!--  <h3>Taipei • Chicago</h3>
+            <p>
+              Use skyline-only images for a clean, professional look.
+              (Avoid photos containing people or flags.)
+            </p> -->
+          </div> 
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <!-- Services -->
+  <main>
+    <section id="services">
+      <div class="wrap">
+        <h2 class="section-title">Services</h2>
+        <p class="section-sub">
+          Straightforward engagement options—from a focused consultation to end‑to‑end support—depending on your needs and timeline.
+        </p>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-top">
+              <div class="badge"><span class="icon">🛂</span>Immigration Processes</div>
+            </div>
+            <div class="card-body">
+              <p>Guidance on immigration workflows, documentation readiness, and timeline planning.</p>
+              <ul class="bullets">
+                <li>Process overview & next steps</li>
+                <li>Document checklist & organization</li>
+                <li>Risk/issue spotting</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="badge"><span class="icon">📄</span>Residential Contract Review</div>
+            </div>
+            <div class="card-body">
+              <p>Review and explain residential real estate agreements to help you understand key terms.</p>
+              <ul class="bullets">
+                <li>Clause-by-clause review</li>
+                <li>Issue spotting & questions to ask</li>
+                <li>Summary of key obligations</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="badge"><span class="icon">🏠</span>Property Management</div>
+            </div>
+            <div class="card-body">
+              <p>Support for leasing operations and ongoing property management workflows.</p>
+              <ul class="bullets">
+                <li>Tenant onboarding guidance</li>
+                <li>Renewals, notices & documentation</li>
+                <li>Operational checklists</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="badge"><span class="icon">🌐</span>Translation (EN ⇄ 繁體中文)</div>
+            </div>
+            <div class="card-body">
+              <p>English ↔ Traditional Chinese translation for documents, with attention to terminology and formatting.</p>
+              <ul class="bullets">
+                <li>Document translation & review</li>
+                <li>Terminology consistency</li>
+                <li>Delivery in editable + PDF formats</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Credentials -->
+    <section class="band" id="credentials">
+      <div class="wrap">
+        <div class="band-grid">
+          <div>
+            <h2>Licensed in Illinois, USA &amp; Taiwan</h2>
+            <p>
+              Clients benefit from bilingual communication and cross‑jurisdiction familiarity,
+              supporting international matters with clear documentation and practical execution.
+            </p>
+          </div>
+          <div class="tags" aria-label="Highlights">
+            <div class="tag">Bilingual Support</div>
+            <div class="tag">Clear Deliverables</div>
+            <div class="tag">Document‑Focused Work</div>
+            <div class="tag">Confidential Handling</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <footer id="contact">
+      <div class="wrap">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-sub">
+          Reach out with your service needs and preferred timeline. We’ll respond with next steps and a suggested scope.
+        </p>
+
+        <!-- Required mailto link -->
+        <a class="mailto" href="mailto:sunnysidenb2020@gmail.com?subject=Consultation%20Request">
+          Email: sunnysidenb2020@gmail.com
+        </a>
+
+        <p class="footer-note">
+          Note: This website provides general information and does not create an attorney‑client relationship.
+          If you need urgent legal advice, please consult an attorney in your jurisdiction.
+        </p>
+
+        <div class="smallprint">
+          © <span id="year"></span> TCC - Legal Consulting. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Update year automatically
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Skyline-collage fallback: if collage doesn't exist, keep the two-panel images visible.
+    // If collage loads successfully, hide the fallback for a cleaner look.
+    (function(){
+      const img = new Image();
+      img.onload = () => {
+        const fallback = document.querySelector('.skyline-fallback');
+        if (fallback) fallback.style.display = 'none';
+      };
+      img.onerror = () => {
+        // Collage missing -> fallback stays visible
+      };
+      img.src = 'assets/skyline-collage.png';
+    })();
+  </script>
+</body>
+</html>
